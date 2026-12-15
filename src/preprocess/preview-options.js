@@ -1,13 +1,13 @@
 'use strict';
 
 const PREVIEW_SCHEME = 'untitled';
-const DEFAULT_PREVIEW_MODE = 'annotations-line-numbers';
+const DEFAULT_PREVIEW_MODE = 'raw';
 
 const PREVIEW_MODES = Object.freeze([
     Object.freeze({
         id: 'raw',
         command: 'mydfrg.openPreview.raw',
-        label: 'Raw (Executable)',
+        label: 'Raw',
         annotations: false,
         lineNumbers: false,
         fileHeaders: false,

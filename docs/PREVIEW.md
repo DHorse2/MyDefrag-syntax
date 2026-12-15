@@ -24,9 +24,10 @@ document. No preview or review command writes to the source or included files.
 5. Edit the untitled result if needed. Use **Save As** only when a separate
    copy is intentionally required.
 
-The editor-title **Open Preview** button retains the legacy default:
-annotations with line numbers and no file headers. The locale picker remembers
-the last workspace selection.
+The editor-title **Preview** button opens the same thirteen-option dropdown.
+**Raw** is first and is the default when the direct **Open Preview** command or
+standalone processor is used without an explicit mode. The locale picker
+remembers the last workspace selection.
 
 ## Preview Inventory
 
@@ -34,7 +35,7 @@ the last workspace selection.
 
 | Submenu item | Output purpose | Language mode | Executable |
 | --- | --- | --- | ---: |
-| Raw (Executable) | Include-expanded source without generated text | MyDefrag | Yes |
+| Raw | Include-expanded source without generated text | MyDefrag | Yes |
 | Annotations | Include expansion with boundaries and diagnostics | Plain text | No |
 | Annotations + File Headers | Annotated expansion with source headers | Plain text | No |
 | Annotations + Line Numbers | Annotated expansion with output/source lines | Plain text | No |
@@ -104,8 +105,9 @@ node .\src\preprocess\mydefrag-preprocess.js --help
 node .\src\preprocess\mydefrag-preprocess.js .\script.myd --mode raw
 ```
 
-The default is in-memory output. Review the help before supplying an explicit
-output path because write mode creates that requested file.
+The default mode is **Raw** and the default destination is in-memory output.
+Review the help before supplying an explicit output path because write mode
+creates that requested file.
 
 ## Validation
 

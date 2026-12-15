@@ -32,8 +32,8 @@ build/language/variable-maps
 build/language/*.md
 build/language/*.zip
 docs/**
-!docs/MyDefrag Help/
-!docs/MyDefrag Help/**
+# VSCE inclusion patterns override exclusions, so filter conflict copies here too.
+!docs/MyDefrag Help/**/!(*.sync-conflict-*)
 scripts
 .turbo
 .parcel-cache
@@ -41,6 +41,7 @@ scripts
 *.bat
 *.cmd
 *.bak
+**/*.sync-conflict-*
 *.tmp
 *.zip
 *.vsix

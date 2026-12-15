@@ -7,6 +7,7 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const test = require('node:test');
 const {
+    DEFAULT_PREVIEW_MODE,
     PREVIEW_MODES,
     PREVIEW_SCHEME,
     buildPreviewDocumentPath,
@@ -62,9 +63,11 @@ function createNestedRootFixture() {
 }
 
 function runPreview(entryFile, modeId) {
+    const args = [preprocessScript, entryFile];
+    if (modeId) args.push('--mode', modeId);
     return spawnSync(
         process.execPath,
-        [preprocessScript, entryFile, '--mode', modeId],
+        args,
         {
             cwd: path.dirname(entryFile),
             encoding: 'utf8'
@@ -86,6 +89,9 @@ test('preview options expose the five requested variants and safe extensions', (
         'utf8'
     ));
     assert.deepEqual(canonicalModes.modes.map(mode => mode.id), expectedModeIds);
+    assert.equal(DEFAULT_PREVIEW_MODE, 'raw');
+    assert.equal(canonicalModes.defaultMode, 'raw');
+    assert.match(buildPreviewDocumentPath('C:/jobs/main.MyD'), /\.preview-raw\.myd$/u);
     assert.equal(buildPreviewDocumentPath('C:/jobs/main.MyD', 'raw').endsWith('.myd'), true);
     assert.equal(
         buildPreviewDocumentPath('C:/jobs/main.MyD', 'annotations').endsWith('.mydd'),
@@ -109,6 +115,25 @@ test('raw preview is executable merged source without generated annotations', t 
     assert.match(result.stdout, /WhenFinished\(Shutdown\(\)\)/);
     assert.doesNotMatch(result.stdout, /!include/);
     assert.doesNotMatch(result.stdout, /MyDefrag Preprocessor|BEGIN|>>>|<outLine>/);
+    assert.deepEqual(result.stdout.split(/\r?\n/u), [
+        'RunAll()',
+        'VolumeSelect',
+        'VolumeActions',
+        'WhenFinished(Shutdown())',
+        ''
+    ]);
+});
+
+test('omitting the preview mode selects the raw executable stream', t => {
+    const { fixtureRoot, entryFile } = createFixture();
+    t.after(() => fs.rmSync(fixtureRoot, { recursive: true, force: true }));
+
+    const implicit = runPreview(entryFile);
+    const explicit = runPreview(entryFile, 'raw');
+
+    assert.equal(implicit.status, 0, implicit.stderr);
+    assert.equal(explicit.status, 0, explicit.stderr);
+    assert.equal(implicit.stdout, explicit.stdout);
 });
 
 test('annotation variants independently control line numbers and file headers', t => {
@@ -171,4 +196,8 @@ test('raw previews are selected for language-server validation', () => {
         modeId: 'raw'
     });
     assert.equal(new URLSearchParams(query).get('instance'), 'preview-1');
+    assert.deepEqual(
+        parsePreviewQuery(`source=${encodeURIComponent('file:///C:/jobs/main.myd')}`),
+        { source: 'file:///C:/jobs/main.myd', modeId: 'raw' }
+    );
 });

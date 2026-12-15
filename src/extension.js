@@ -22,6 +22,7 @@ const path = require('path');
 // vscode.Uri is available directly, no import needed
 // and from url module:
 const { fileURLToPath, pathToFileURL } = require('url');
+const { isGitIgnoredFile } = require('./shared/gitIgnore');
 const vscode = require('vscode');
 const cp = require('child_process');
 // language server
@@ -600,15 +601,14 @@ async function activate(context) {
                         return [];
                     }
 
-                    // filePath = document.fileName;
                     const filePath = fileURLToPath(document.uri.toString());
-                    const text = document.getText();
                     const relPath = vscode.workspace.asRelativePath(document.uri);
-                    // Check if file is excluded
-                    if (util.isExcluded(relPath, excludeConfig, logger)) {
+                    if (util.isExcluded(relPath, excludeConfig, logger) || await isGitIgnoredFile(filePath)) {
                         diagnosticCollection.set(document.uri, []);
                         return [];
                     }
+                    if (token?.isCancellationRequested) return [];
+                    const text = document.getText();
                     // Process file
                     if (verboseLevel >= 5) {
                         logger.info(null, `.`);
@@ -866,12 +866,13 @@ async function activate(context) {
                     }
 
                     const filePath = fileURLToPath(document.uri.toString());
-                    const text = document.getText();
                     const relPath = vscode.workspace.asRelativePath(document.uri);
-                    if (util.isExcluded(relPath, excludeConfig, logger)) {
+                    if (util.isExcluded(relPath, excludeConfig, logger) || await isGitIgnoredFile(filePath)) {
                         diagnosticCollection.set(document.uri, []);
                         return [];
                     }
+                    if (token?.isCancellationRequested) return [];
+                    const text = document.getText();
 
                     logger.info(null, `MYDC EXTENSION BATCH LINK Provider for ${filePath}, language: mydfrg`);
                     const batchFileCommandLinks = [];
@@ -880,7 +881,8 @@ async function activate(context) {
                     let headingDone = false;
                     let headingText = '\n.\n' + `------------ File: (${document.uri.fsPath}) ------------\n.\n`;
 
-                    const execPattern = /\s*"([^"\s]*\.(?:bat|My\w+|cmd|exe|com))([^"]*)"\s*/gi;
+                    // const execPattern = /\s*"([^"\s]*\.(?:bat|My\w+|cmd|exe|com))([^"]*)"\s*/gi;
+                    const execPattern = /\s*"([^"]*\.(?:bat|My\w+|cmd|exe|com))([^"]*)"\s*/gi;
                     let match;
 
                     while ((match = execPattern.exec(text)) !== null) {
@@ -944,10 +946,10 @@ async function activate(context) {
                         if (thisSeverity > 4) { thisSeverity = 4 }
                         if (thisSeverity > 0) {
                             const diagnostic = new vscode.Diagnostic({
-                                severity: thisseverity,
+                                severity: thisSeverity,
                                 range: range,
                                 message: batMessage,
-                                source: 'MyDefrag',
+                                // source: 'MyDefrag',
                             });
                             diagnostics.push(diagnostic);
                         }
@@ -975,7 +977,7 @@ async function activate(context) {
                         batchFileCommandLinks.push(new vscode.DocumentLink(range, vscode.Uri.file(absolutePath)));
                     }
 
-                    logger.info(null, `Number of BATCH batchFileCommandLinks: ${commandLinks.length}`);
+                    logger.info(null, `Number of BATCH batchFileCommandLinks: ${batchFileCommandLinks.length}`);
                     diagnosticCollection.set(document.uri, diagnostics);
                     return batchFileCommandLinks;
                 }
@@ -1386,13 +1388,30 @@ async function activate(context) {
             }
         }
     };
+    const gitIgnoreWatchers = ['**/.gitignore', '**/.git/info/exclude'].map(pattern => {
+        const watcher = vscode.workspace.createFileSystemWatcher(pattern);
+        const refreshDocumentLinks = () => {
+            clearClientDiagnostics();
+            linkChangeEmitter.fire();
+        };
+        context.subscriptions.push(
+            watcher,
+            watcher.onDidCreate(refreshDocumentLinks),
+            watcher.onDidChange(refreshDocumentLinks),
+            watcher.onDidDelete(refreshDocumentLinks)
+        );
+        return watcher;
+    });
     const clientOptions = {
         documentSelector: createLanguageClientDocumentSelector(),
         markdown: {
             isTrusted: createHelpCommandTrust()
         },
         synchronize: {
-            fileEvents: vscode.workspace.createFileSystemWatcher('**/*.{MyDc,mydc,MYDC,MyD,myd,MYD}'),
+            fileEvents: [
+                vscode.workspace.createFileSystemWatcher('**/*.{MyDc,mydc,MYDC,MyD,myd,MYD}'),
+                ...gitIgnoreWatchers
+            ],
             configurationSection: ['mydfrg', 'files', 'search']
         },
         initializationOptions: {

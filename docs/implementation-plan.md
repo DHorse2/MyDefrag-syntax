@@ -340,6 +340,7 @@ npm run test:fast
 npm run test:all
 npm run test:manifest
 git diff --check
+npm run build
 npm run pack:vsix
 Get-Item .\artifacts\mydefrag-syntax-Release.vsix
 ```
@@ -356,19 +357,20 @@ Expected results:
 - VSIX contents include the declared runtime entry points, grammar, snippets,
   language catalogs, and required dependencies.
 
-With installation explicitly authorized, the exact artifact was installed
-using:
+An earlier qualification installed the exact artifact in the primary profile.
+For new local deployment tests, install the exact artifact into a named test
+profile:
 
 ```powershell
-codium --install-extension .\artifacts\mydefrag-syntax-Release.vsix --force
-codium --list-extensions --show-versions | findstr /I mydefrag-syntax
+npm run install-local -- -ProfileName mydefrag-smoke
+$profile = Join-Path (Get-Location) 'artifacts\vscodium-profiles\mydefrag-smoke'
+codium --user-data-dir "$profile\user-data" --extensions-dir "$profile\extensions" --list-extensions --show-versions
+npm run restart-extension-host -- -ProfileName mydefrag-smoke
 ```
 
-The expected installed result is:
-
-```text
-macrodm.mydefrag-syntax@0.5.0
-```
+The installed version must match the version in the built artifact. See
+[local VSCodium build testing](INSTALL.md#test-a-local-build-in-vscodium) for
+the profile paths and expected results.
 
 Complete an Extension Development Host and packaged-host smoke test covering:
 

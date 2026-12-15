@@ -1,26 +1,17 @@
 [CmdletBinding()]
-param()
+param([string]$VsixPath)
 
 $ErrorActionPreference = 'Stop'
-
 $ProjectRoot = Split-Path $PSScriptRoot -Parent
+if (-not $VsixPath) {
+    $VsixPath = Join-Path $ProjectRoot 'artifacts\mydefrag-syntax-Release.vsix'
+}
+$VsixPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($VsixPath)
+if ([IO.Path]::GetExtension($VsixPath) -ine '.vsix') {
+    throw 'The output file must have a .vsix extension.'
+}
 
-Write-Host "Project Root: $ProjectRoot"
-
-Push-Location $ProjectRoot
-
-try {
-    Write-Host "Generating .vscodeignore..."
-    node .\scripts\generate-vscodeignore.js
-
-    Write-Host "Creating artifacts directory..."
-    New-Item -ItemType Directory -Force -Path .\artifacts | Out-Null
-
-    Write-Host "Packaging extension..."
-    npx vsce package --out .\artifacts\mydefrag-syntax-Release.vsix
-
-    Write-Host ""
-    Write-Host "VSIX created successfully."
-} finally {
-    Pop-Location
+& node (Join-Path $PSScriptRoot 'pack-vsix.cjs') $VsixPath
+if ($LASTEXITCODE -ne 0) {
+    throw "VSIX packaging failed with exit code $LASTEXITCODE."
 }

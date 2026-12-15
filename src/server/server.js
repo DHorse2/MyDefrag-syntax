@@ -20,6 +20,7 @@ const { URI } = require('vscode-languageserver/node');
 const { fileURLToPath, pathToFileURL } = require('url');
 const { start } = require('repl');
 const { getFilePathFromDocumentUri } = require('../shared/documentUri');
+const { getGitIgnoredPaths, isGitIgnoredFile } = require('../shared/gitIgnore');
 const { createLanguageCatalog } = require('../shared/languageCatalog');
 console?.error('SERVER: modules loaded');
 const { tokenize, configureTokenizer } = require('./tokenizer');
@@ -520,6 +521,17 @@ function isUriExcluded(uri) {
     return util.isExcluded(getRelativePathForUri(uri), excludeConfig, logger);
 }
 
+async function isGitIgnoredUri(uri) {
+    if (!uri.startsWith('file:')) return false;
+    let filePath;
+    try {
+        filePath = getFilePathFromUri(uri);
+    } catch {
+        return false;
+    }
+    return isGitIgnoredFile(filePath);
+}
+
 /**
  * Clears diagnostics for one URI without rebuilding other files.
  *
@@ -623,10 +635,15 @@ function enqueueDiagnosticsRefresh(reason, options = {}) {
  */
 function enqueueChangedFileRefresh(changes, reason = 'watched-files') {
     const refreshId = ++refreshSequence;
+    const ignoreRulesChanged = changes.some(change => /\/(?:\.gitignore|\.git\/info\/exclude)$/.test(change.uri));
 
     refreshQueue = refreshQueue
         .catch(() => { })
         .then(async () => {
+            if (ignoreRulesChanged) {
+                await refreshAllDiagnostics('git-ignore', { clearUnavailable: true });
+                return;
+            }
             if (refreshId !== refreshSequence) {
                 return;
             }
@@ -745,22 +762,24 @@ async function validateFileUri(uri, options = {}) {
         return false;
     }
 
-    if (isUriExcluded(key)) {
+    const gitIgnored = !options.gitIgnoreChecked && await isGitIgnoredUri(key);
+    if (gitIgnored || isUriExcluded(key)) {
         clearUriDiagnostics(key, 'excluded', { writeSnapshot: false });
         return true;
     }
 
+    const validationOptions = { ...options, gitIgnoreChecked: true };
     const openDocument = documents.get(key);
     if (openDocument) {
         clearPendingValidation(key);
-        await validateDocument(openDocument, options);
+        await validateDocument(openDocument, validationOptions);
         return true;
     }
 
     try {
         const content = fs.readFileSync(getFilePathFromUri(key), 'utf8');
         const document = TextDocument.create(key, 'mydfrg', 1, content);
-        await validateDocument(document, options);
+        await validateDocument(document, validationOptions);
         return true;
     } catch (errResult) {
         clearUriDiagnostics(key, 'missing', { writeSnapshot: false });
@@ -865,10 +884,7 @@ async function refreshAllDiagnostics(reason = 'configuration', options = {}) {
         logger?.warn?.(`refreshAllDiagnostics: Unable to refresh workspace folders: ${errResult.message}`);
     }
 
-    const scanOptions = {
-        scannedCount: 0,
-        isStale: () => isRefreshStale(options)
-    };
+    const scanOptions = { isStale: () => isRefreshStale(options) };
     for (const folder of folders || []) {
         if (isRefreshStale(options)) {
             return;
@@ -885,6 +901,20 @@ async function refreshAllDiagnostics(reason = 'configuration', options = {}) {
 }
 // ─────────────────────────────────────────────────────────────────────────────────
 async function validateDocument(document, options = {}) {
+    if (!options.gitIgnoreChecked) {
+        const openDocument = documents.get(document.uri);
+        const version = document.version;
+        const gitIgnored = await isGitIgnoredUri(document.uri);
+
+        if (openDocument && (documents.get(document.uri) !== openDocument || document.version !== version)) {
+            return;
+        }
+        if (gitIgnored) {
+            clearUriDiagnostics(document.uri, 'excluded', { writeSnapshot: false });
+            return;
+        }
+    }
+
     let parser;
     let fragParser;
     let bestParser;
@@ -1096,26 +1126,23 @@ function isMyDefragScriptFile(fileName) {
 }
 
 /**
- * Recursively scans a workspace folder for MyDefrag files, skipping excluded
- * directories before descending and excluded files before reading content.
- *
- * @param {string} folderUri The folder URI to scan.
- * @param {object} [options] Bulk scan options.
- * @returns {Promise<number>} Count of scanned MyDefrag files.
+ * Finds candidate MyDefrag scripts, pruning directories excluded by editor settings.
+ * Git decides which files to exclude after collection, including tracked files
+ * inside directories matched by ignore rules.
  */
-async function scanAllFiles(folderUri, options = {}) {
+function* findWorkspaceScripts(folderUri, options) {
     const folderPath = fileURLToPath(folderUri);
     const normalizedFolderUri = folderUri.endsWith('/') ? folderUri : `${folderUri}/`;
     const relFolderPath = util.getRelativePath(normalizedFolderUri, workspaceFolderPaths);
 
     if (options.isStale?.()) {
-        return 0;
+        return;
     }
 
     if (util.isExcluded(relFolderPath, excludeConfig, logger)) {
         const tMessage = catalog.format("server.path.scanAllFiles.logger.dbg.scanallfilesSkippingExcludedFolderRelfolderpath.structural", { relFolderPath }).text;
         logger.dbg(6, tMessage);
-        return 0;
+        return;
     }
 
     let entries;
@@ -1123,14 +1150,13 @@ async function scanAllFiles(folderUri, options = {}) {
         entries = fs.readdirSync(folderPath, { withFileTypes: true });
     } catch (errResult) {
         logger?.warn?.(`scanAllFiles: Unable to read folder ${folderPath}: ${errResult.message}`);
-        return 0;
+        return;
     }
 
-    let scannedFiles = 0;
 
     for (const entry of entries) {
         if (options.isStale?.()) {
-            return scannedFiles;
+            return;
         }
 
         const fullPath = path.join(folderPath, entry.name);
@@ -1144,7 +1170,7 @@ async function scanAllFiles(folderUri, options = {}) {
                 logger.dbg(6, tMessage);
                 continue;
             }
-            scannedFiles += await scanAllFiles(`${uri}/`, options);
+            yield* findWorkspaceScripts(`${uri}/`, options);
 
         } else if (entry.isFile() && isMyDefragScriptFile(entry.name)) {
             // file
@@ -1154,24 +1180,34 @@ async function scanAllFiles(folderUri, options = {}) {
                 clearUriDiagnostics(uri, 'excluded', { writeSnapshot: false });
                 continue;
             }
-            // Skip if already open — documents.get() handles those
-            if (!documents.get(uri)) {
-                const content = fs.readFileSync(fullPath, 'utf8');
-                const document = TextDocument.create(uri, 'mydfrg', 1, content);
-                await validateDocument(document, { writeSnapshot: false });
-                scannedFiles++;
-                options.scannedCount = (options.scannedCount || 0) + 1;
-
-                if (options.scannedCount % BULK_SCAN_YIELD_INTERVAL === 0) {
-                    await yieldToEventLoop();
-                }
-            }
+            yield { filePath: fullPath, uri };
         }
     }
-
-    return scannedFiles;
 }
-// ─────────────────────────────────────────────────────────────────────────────────
+
+async function scanAllFiles(folderUri, options) {
+    const scripts = Array.from(findWorkspaceScripts(folderUri, options));
+    const ignoredPaths = await getGitIgnoredPaths(scripts.map(script => script.filePath));
+    let validatedCount = 0;
+
+    for (const { filePath, uri } of scripts) {
+        if (options.isStale()) return;
+        if (ignoredPaths.has(filePath)) {
+            if (currentDiagnosticsByUri.has(uri)) {
+                clearUriDiagnostics(uri, 'excluded', { writeSnapshot: false });
+            }
+            continue;
+        }
+        if (documents.get(uri)) continue;
+
+        await validateFileUri(uri, { writeSnapshot: false, gitIgnoreChecked: true });
+        validatedCount++;
+        if (validatedCount % BULK_SCAN_YIELD_INTERVAL === 0) {
+            await yieldToEventLoop();
+        }
+    }
+}
+
 // MyDefrag pre-defined variables.
 //#region connection Management. .Parse 
 //  On Completion and Hover ──────────────────────────────────────────────────────

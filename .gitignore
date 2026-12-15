@@ -50,6 +50,9 @@ pnpm-debug.log*
 !.env.example
 *.local
 
+# Syncthing conflict copies can contain edits that still need reconciliation.
+*.sync-conflict-*
+
 # Temporary files and caches
 /.cache/
 /.tmp/
@@ -71,7 +74,8 @@ $RECYCLE.BIN/
 
 # IDE-specific local state
 /.idea/
-/.vscode/
+/.vscode/*
+!/.vscode/tasks.json
 *.code-workspace
 *.suo
 *.user

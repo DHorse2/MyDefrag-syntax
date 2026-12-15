@@ -28,7 +28,7 @@
       "text": "MyDefrag: Open Settings",
       "status": "approved",
       "source": "package.json",
-      "sourceLine": 250
+      "sourceLine": 315
     },
     {
       "key": "extension.command.configureFolders.title",
@@ -38,7 +38,7 @@
       "text": "MyDefrag: Configure Folders",
       "status": "approved",
       "source": "package.json",
-      "sourceLine": 344
+      "sourceLine": 409
     },
     {
       "key": "extension.status.parser.script.text",
@@ -75,7 +75,7 @@
       "text": "No MyDefrag document is active.",
       "status": "reviewed",
       "source": "src/extension.js",
-      "sourceLine": 1115
+      "sourceLine": 1137
     },
     {
       "key": "diagnosticExplorer.message.noCurrentDiagnostic.info",
@@ -180,7 +180,7 @@
       ],
       "status": "reviewed",
       "source": "src/preprocess/mydefrag-preprocess.js",
-      "sourceLine": 269
+      "sourceLine": 285
     },
     {
       "key": "preview.annotation.includeEnd.text",
@@ -194,7 +194,7 @@
       ],
       "status": "reviewed",
       "source": "src/preprocess/mydefrag-preprocess.js",
-      "sourceLine": 277
+      "sourceLine": 293
     },
     {
       "key": "preview.warning.missingInclude.text",
@@ -207,7 +207,7 @@
       ],
       "status": "reviewed",
       "source": "src/preprocess/mydefrag-preprocess.js",
-      "sourceLine": 170
+      "sourceLine": 183
     },
     {
       "key": "preview.report.includeFiles.heading",
@@ -448,7 +448,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "package.json",
-      "sourceLine": 246
+      "sourceLine": 311
     },
     {
       "key": "package.contributes.commands.mydfrg.diagnostics.next.title",
@@ -459,7 +459,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "package.json",
-      "sourceLine": 254
+      "sourceLine": 319
     },
     {
       "key": "package.contributes.commands.mydfrg.diagnostics.previous.title",
@@ -470,7 +470,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "package.json",
-      "sourceLine": 259
+      "sourceLine": 324
     },
     {
       "key": "package.contributes.commands.mydfrg.diagnostics.nextFile.title",
@@ -481,7 +481,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "package.json",
-      "sourceLine": 264
+      "sourceLine": 329
     },
     {
       "key": "package.contributes.commands.mydfrg.diagnostics.fixedItem.title",
@@ -492,7 +492,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "package.json",
-      "sourceLine": 274
+      "sourceLine": 339
     },
     {
       "key": "package.contributes.commands.mydfrg.diagnostics.ignoreItem.title",
@@ -503,7 +503,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "package.json",
-      "sourceLine": 279
+      "sourceLine": 344
     },
     {
       "key": "package.contributes.commands.mydfrg.diagnostics.skipItem.title",
@@ -514,7 +514,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "package.json",
-      "sourceLine": 284
+      "sourceLine": 349
     },
     {
       "key": "package.contributes.commands.mydfrg.diagnostics.sendIt.title",
@@ -525,7 +525,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "package.json",
-      "sourceLine": 289
+      "sourceLine": 354
     },
     {
       "key": "package.contributes.commands.mydfrg.diagnostics.top.title",
@@ -536,7 +536,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "package.json",
-      "sourceLine": 304
+      "sourceLine": 369
     },
     {
       "key": "package.contributes.commands.mydfrg.diagnostics.reset.title",
@@ -547,7 +547,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "package.json",
-      "sourceLine": 309
+      "sourceLine": 374
     },
     {
       "key": "package.contributes.commands.mydfrg.diagnostics.refresh.title",
@@ -558,7 +558,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "package.json",
-      "sourceLine": 314
+      "sourceLine": 379
     },
     {
       "key": "package.contributes.commands.mydfrg.diagnostics.filter.title",
@@ -569,7 +569,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "package.json",
-      "sourceLine": 319
+      "sourceLine": 384
     },
     {
       "key": "package.contributes.commands.mydfrg.diagnostics.clearFilter.title",
@@ -580,7 +580,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "package.json",
-      "sourceLine": 324
+      "sourceLine": 389
     },
     {
       "key": "package.contributes.commands.mydfrg.diagnostics.showTree.title",
@@ -591,7 +591,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "package.json",
-      "sourceLine": 329
+      "sourceLine": 394
     },
     {
       "key": "package.contributes.commands.mydfrg.diagnostics.showTable.title",
@@ -602,7 +602,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "package.json",
-      "sourceLine": 334
+      "sourceLine": 399
     },
     {
       "key": "package.contributes.commands.mydfrg.diagnostics.closeView.title",
@@ -613,7 +613,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "package.json",
-      "sourceLine": 339
+      "sourceLine": 404
     },
     {
       "key": "extension.window.channelName",
@@ -841,7 +841,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/extension.js",
-      "sourceLine": 326
+      "sourceLine": 346
     },
     {
       "key": "extension.path.activate.errResult.message.extensionJsActivateSettingsInitializeError.structural",
@@ -852,7 +852,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/extension.js",
-      "sourceLine": 452
+      "sourceLine": 472
     },
     {
       "key": "translator.message.deeplApiCallsAreEnabledForThisRebuild.text",
@@ -8044,7 +8044,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/extension.js",
-      "sourceLine": 46
+      "sourceLine": 66
     },
     {
       "key": "extension.log.activate.console.log.initDone.info",
@@ -8055,7 +8055,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/extension.js",
-      "sourceLine": 456
+      "sourceLine": 476
     },
     {
       "key": "extension.log.activate.console.log.extensionConfigConfig.info",
@@ -8092,7 +8092,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/extension.js",
-      "sourceLine": 476
+      "sourceLine": 496
     },
     {
       "key": "extension.setting.activate.logger.dbg.settingsSourceVscodiumDebugIsdebugon.value",
@@ -8116,7 +8116,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/extension.js",
-      "sourceLine": 486
+      "sourceLine": 506
     },
     {
       "key": "extension.status.activate.logger.dbg.channelStatusBarDone.status",
@@ -8127,7 +8127,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/extension.js",
-      "sourceLine": 491
+      "sourceLine": 511
     },
     {
       "key": "extension.path.activate.errResult.message.extensionJsActivateUnexpectedErrorInitializing.structural",
@@ -8138,7 +8138,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/extension.js",
-      "sourceLine": 493
+      "sourceLine": 513
     },
     {
       "key": "extension.log.activate.logger.dbg.inlineCompletionProviderRegistered.text",
@@ -8149,7 +8149,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/extension.js",
-      "sourceLine": 569
+      "sourceLine": 589
     },
     {
       "key": "extension.log.activate.provideDocumentLinks.logger.info.mydcExtensionLinksProviderForFilepath.info",
@@ -8173,7 +8173,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/extension.js",
-      "sourceLine": 597
+      "sourceLine": 617
     },
     {
       "key": "extension.log.activate.provideDocumentLinks.docLine.document.lineCount.text",
@@ -8248,7 +8248,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/extension.js",
-      "sourceLine": 719
+      "sourceLine": 739
     },
     {
       "key": "extension.message.activate.provideDocumentLinks.includeFileMatchIndexMatchIndex.text",
@@ -8274,7 +8274,7 @@
       ],
       "status": "draft",
       "source": "src/extension.js",
-      "sourceLine": 1285
+      "sourceLine": 1473
     },
     {
       "key": "extension.message.activate.logger.dbg.providersRegistered.text",
@@ -8285,7 +8285,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/extension.js",
-      "sourceLine": 1281
+      "sourceLine": 1469
     },
     {
       "key": "extension.message.activate.logger.dbg.subscribingToProviders.text",
@@ -8296,7 +8296,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/extension.js",
-      "sourceLine": 1265
+      "sourceLine": 1451
     },
     {
       "key": "extension.message.activate.mydefragLanguageClient.text",
@@ -8307,7 +8307,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/extension.js",
-      "sourceLine": 1228
+      "sourceLine": 1414
     },
     {
       "key": "extension.log.activate.console.log.initDoneCreatingAndRegisteringClient.info",
@@ -8318,7 +8318,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/extension.js",
-      "sourceLine": 1152
+      "sourceLine": 1338
     },
     {
       "key": "extension.log.activate.provideTextDocumentContent.logger.info.previewSourceSourcepath.info",
@@ -8342,7 +8342,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/extension.js",
-      "sourceLine": 1101
+      "sourceLine": 1125
     },
     {
       "key": "extension.message.activate.generatePreview.GenerationProducedNoContent.text",
@@ -8353,7 +8353,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/extension.js",
-      "sourceLine": 1092
+      "sourceLine": 1116
     },
     {
       "key": "extension.log.activate.generatePreview.logger.info.finishedPreviewSummary.info",
@@ -8364,7 +8364,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/extension.js",
-      "sourceLine": 1089
+      "sourceLine": 1113
     },
     {
       "key": "extension.log.activate.generatePreview.logger.dbg.previewProcessorDiagnosticsStderr.text",
@@ -8377,7 +8377,7 @@
       ],
       "status": "draft",
       "source": "src/extension.js",
-      "sourceLine": 1086
+      "sourceLine": 1110
     },
     {
       "key": "extension.log.activate.generatePreview.nextMessage.errorPreviewGenerationFailed.text",
@@ -8390,7 +8390,7 @@
       ],
       "status": "draft",
       "source": "src/extension.js",
-      "sourceLine": 1080
+      "sourceLine": 1104
     },
     {
       "key": "extension.log.activate.generatePreview.result.status.previewProcessorExitedWithStatusResult.status",
@@ -8401,7 +8401,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/extension.js",
-      "sourceLine": 1070
+      "sourceLine": 1103
     },
     {
       "key": "extension.message.activate.generatePreview.nextmessage.text",
@@ -8425,7 +8425,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/server/server.js",
-      "sourceLine": 1192
+      "sourceLine": 1225
     },
     {
       "key": "server.path.logger.dbg.serverJsOninitializedMydefragServerLanguage.structural.server.js.onInitialized.MyDefrag",
@@ -8436,7 +8436,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/server/server.js",
-      "sourceLine": 1186
+      "sourceLine": 1219
     },
     {
       "key": "server.path.logger.dbg.serverJsOninitializedWorkspaceScanDeferred.structural",
@@ -8447,7 +8447,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/server/server.js",
-      "sourceLine": 1184
+      "sourceLine": 1217
     },
     {
       "key": "server.log.logger.dbg.serverJsOninitializedMydefragServerLanguage.structural",
@@ -8458,7 +8458,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/server/server.js",
-      "sourceLine": 1182
+      "sourceLine": 1215
     },
     {
       "key": "server.log.logger.dbg.serverJsOnhoverMydefragServerConnection.structural",
@@ -8469,7 +8469,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/server/server.js",
-      "sourceLine": 1170
+      "sourceLine": 1203
     },
     {
       "key": "server.log.logger.dbg.serverJsOncompletionMydefragServerConnection.structural",
@@ -8480,7 +8480,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/server/server.js",
-      "sourceLine": 1165
+      "sourceLine": 1183
     },
     {
       "key": "server.log.scanAllFiles.logger.dbg.scanallfilesSkippingExcludedFolderRelpath.structural",
@@ -8493,7 +8493,7 @@
       ],
       "status": "draft",
       "source": "src/server/server.js",
-      "sourceLine": 1126
+      "sourceLine": 1143
     },
     {
       "key": "server.log.scanAllFiles.errResult.message.scanallfilesUnableToReadFolderFolderpath.warning",
@@ -8519,7 +8519,7 @@
       ],
       "status": "draft",
       "source": "src/server/server.js",
-      "sourceLine": 1099
+      "sourceLine": 1116
     },
     {
       "key": "server.diagnostic.validateDocument.logger.dbg.ParsingCompleted.message",
@@ -8530,7 +8530,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/server/server.js",
-      "sourceLine": 1064
+      "sourceLine": 1081
     },
     {
       "key": "server.log.validateDocument.logger.dbg.PublishDiagnostics.message",
@@ -8541,7 +8541,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/server/server.js",
-      "sourceLine": 1038
+      "sourceLine": 1053
     },
     {
       "key": "server.log.validateDocument.console.error.warningatstartFailed.error",
@@ -8552,7 +8552,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/server/server.js",
-      "sourceLine": 1033
+      "sourceLine": 1048
     },
     {
       "key": "server.diagnostic.validateDocument.err.name.internalParserFailureErrNameErr.message",
@@ -8563,7 +8563,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/server/server.js",
-      "sourceLine": 1030
+      "sourceLine": 1045
     },
     {
       "key": "server.log.validateDocument.console.error.loggerErrFailed.error",
@@ -8574,7 +8574,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/server/server.js",
-      "sourceLine": 1024
+      "sourceLine": 1039
     },
     {
       "key": "server.log.console.error.serverEnteredServerJs.error",
@@ -8596,7 +8596,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/server/server.js",
-      "sourceLine": 21
+      "sourceLine": 24
     },
     {
       "key": "server.diagnostic.channelName.connection.message",
@@ -8607,7 +8607,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/server/server.js",
-      "sourceLine": 40,
+      "sourceLine": 52,
       "notes": "Careful changing this."
     },
     {
@@ -8619,7 +8619,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/server/server.js",
-      "sourceLine": 47
+      "sourceLine": 59
     },
     {
       "key": "server.log.console.log.serverJsConnectionOninitializeServerLoading.info",
@@ -8630,7 +8630,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/server/server.js",
-      "sourceLine": 169
+      "sourceLine": 186
     },
     {
       "key": "server.diagnostic.validateDocument.err.stack.errStackNoStackAvailable.message",
@@ -8652,7 +8652,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/server/server.js",
-      "sourceLine": 1013
+      "sourceLine": 1028
     },
     {
       "key": "server.path.validateDocument.serverJsValidatedocumentUnexpectedParserFailure.structural",
@@ -8663,7 +8663,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/server/server.js",
-      "sourceLine": 1012
+      "sourceLine": 1027
     },
     {
       "key": "server.diagnostic.validateDocument.err.stack",
@@ -8674,7 +8674,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/server/server.js",
-      "sourceLine": 1014
+      "sourceLine": 1029
     },
     {
       "key": "server.diagnostic.validateDocument.err.stack.data",
@@ -8685,7 +8685,7 @@
       "placeholders": [],
       "status": "draft",
       "source": "src/server/server.js",
-      "sourceLine": 1014
+      "sourceLine": 1029
     }
   ]
 }

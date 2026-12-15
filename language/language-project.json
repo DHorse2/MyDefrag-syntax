@@ -3,8 +3,9 @@
   "projectId": "mdm-mydefrag-syntax",
   "dataRoot": "language",
   "buildRoot": "build/language",
+  "keywordInventory": { "total": 243, "visibleTranslatable": 214 },
   "adapter": {
-    "path": "build/scripts/build-language.js",
+    "builtin": "mdm-localize",
     "protocolVersion": 2
   },
   "sourceRoots": [

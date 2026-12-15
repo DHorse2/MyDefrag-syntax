@@ -20,8 +20,7 @@ param(
         'LanguageValidation',
         'LanguageRuntime',
         'LanguageReport',
-        'LocaleApp',
-        'Apps',
+        'LanguageTools',
         'Coverage'
     )]
     [string[]]$Suite = @('All'),
@@ -287,6 +286,7 @@ function Invoke-NativeTest {
                         -Recurse -File -Filter '*.js' |
                         Where-Object {
                             $_.Name -notlike '*.test.js' -and
+                            $_.FullName -notlike '*.sync-conflict-*' -and
                             -not $measuredPaths.ContainsKey($_.FullName.ToLowerInvariant())
                         } |
                         Sort-Object FullName |
@@ -481,17 +481,17 @@ function Invoke-NodeScript {
 
 function Test-JavaScriptSyntax {
     $roots = @(
-        (Join-Path $script:projectRoot 'src'),
-        (Join-Path $script:projectRoot 'build\scripts'),
-        (Join-Path $script:projectRoot 'build\shared'),
-        (Join-Path $script:projectRoot 'build\mdl-locale-app')
+        (Join-Path $script:projectRoot 'src')
+        (Join-Path $script:projectRoot 'scripts')
     )
     $files = @(
         $roots |
             Where-Object { Test-Path -LiteralPath $_ -PathType Container } |
             ForEach-Object {
-                Get-ChildItem -LiteralPath $_ -Recurse -File -Filter '*.js'
+                Get-ChildItem -LiteralPath $_ -Recurse -File |
+                    Where-Object { $_.Extension -in @('.js', '.cjs', '.mjs') }
             } |
+            Where-Object { $_.FullName -notlike '*.sync-conflict-*' } |
             Sort-Object FullName -Unique
     )
 
@@ -519,7 +519,7 @@ function Test-PowerShellSyntax {
             Where-Object { $_.Extension -in $extensions }
         Get-ChildItem -LiteralPath (Join-Path $script:projectRoot 'scripts') -Recurse -File |
             Where-Object { $_.Extension -in $extensions }
-    ) | Sort-Object FullName -Unique
+    ) | Where-Object { $_.FullName -notlike '*.sync-conflict-*' } | Sort-Object FullName -Unique
 
     $failures = New-Object System.Collections.Generic.List[string]
     foreach ($file in $files) {
@@ -614,14 +614,16 @@ $extensionTests = @(
     $diagnosticTests
     $manifestTests
 ) | Sort-Object FullName -Unique
-$localeAppTests = @(
-    Get-ChildItem -LiteralPath (Join-Path $projectRoot 'build\mdl-locale-app\tests') `
-        -File -Filter '*.test.js' |
-        Sort-Object FullName
+$localizationScripts = [System.IO.Path]::GetFullPath((Join-Path $projectRoot '..\..\MdmLocalize\scripts'))
+$languageBuilderPath = Join-Path $localizationScripts 'build-language.js'
+$languageRuntimeTestPath = Join-Path $localizationScripts 'test-language-runtime.js'
+$languageReportTestPath = Join-Path $localizationScripts 'test-language-report.js'
+$languageToolTests = @(
+    $testDirectory = Join-Path $localizationScripts 'tests'
+    if (Test-Path -LiteralPath $testDirectory -PathType Container) {
+        Get-ChildItem -LiteralPath $testDirectory -File -Filter '*.test.js' | Sort-Object FullName
+    }
 )
-$languageBuilderPath = Join-Path $projectRoot 'build\scripts\build-language.js'
-$languageRuntimeTestPath = Join-Path $projectRoot 'build\scripts\test-language-runtime.js'
-$languageReportTestPath = Join-Path $projectRoot 'build\scripts\test-language-report.js'
 
 $reportDomains = [ordered]@{
     Syntax = @{
@@ -640,10 +642,6 @@ $reportDomains = [ordered]@{
         Label = 'Language tooling'
         Slug = 'language-tooling'
     }
-    LocaleApp = @{
-        Label = 'Locale Maintenance app'
-        Slug = 'locale-maintenance-app'
-    }
     Coverage = @{
         Label = 'Coverage'
         Slug = 'coverage'
@@ -654,7 +652,7 @@ $checks = [ordered]@{
     JavaScriptSyntax = @{
         Group = 'Syntax'
         ReportDomain = 'Syntax'
-        Description = 'Parse JavaScript used by the extension, language apps, and build scripts.'
+        Description = 'Parse JavaScript used by the extension and build scripts.'
         Action = { Test-JavaScriptSyntax }
     }
     PowerShellSyntax = @{
@@ -775,11 +773,16 @@ $checks = [ordered]@{
             Invoke-NodeScript -Check 'LanguageReport' -Path $script:languageReportTestPath
         }
     }
-    LocaleApp = @{
-        Group = 'LocaleApp'
-        ReportDomain = 'LocaleApp'
-        Description = 'Run each Locale Maintenance app test file.'
-        Action = { Invoke-NodeTestFiles -Check 'LocaleApp' -Files $script:localeAppTests }
+    LanguageTools = @{
+        Group = 'LanguageTools'
+        ReportDomain = 'LanguageTooling'
+        Description = 'Run project candidate tooling and mocked translation provider and runner tests.'
+        Action = {
+            if ($script:languageToolTests.Count -eq 0) {
+                throw "MdmLocalize tooling tests are missing: $script:localizationScripts"
+            }
+            Invoke-NodeTestFiles -Check 'LanguageTools' -Files $script:languageToolTests
+        }
     }
 }
 
@@ -848,7 +851,7 @@ $selectedGroups = @(
                 'LanguageValidation'
                 'LanguageRuntime'
                 'LanguageReport'
-                'LocaleApp'
+                'LanguageTools'
                 'Coverage'
             }
             'Fast' {
@@ -864,7 +867,7 @@ $selectedGroups = @(
                 'LanguageValidation'
                 'LanguageRuntime'
                 'LanguageReport'
-                'LocaleApp'
+                'LanguageTools'
             }
             'Server' {
                 'LanguageData'
@@ -883,13 +886,11 @@ $selectedGroups = @(
                 'Diagnostics'
                 'Manifest'
             }
-            'Apps' {
-                'LocaleApp'
-            }
             'Language' {
                 'LanguageValidation'
                 'LanguageRuntime'
                 'LanguageReport'
+                'LanguageTools'
             }
             default {
                 $suiteName

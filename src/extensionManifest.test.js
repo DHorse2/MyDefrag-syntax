@@ -18,6 +18,24 @@ test('extension manifest has a loadable CommonJS entry point', () => {
     assert.match(manifest.engines.vscode, /^\^1\./);
 });
 
+test('building and npm lifecycle hooks are separate from local editor operations', () => {
+    const { scripts } = manifest;
+    assert.equal(scripts.build, 'node ./scripts/build-extension.cjs');
+    assert.match(scripts['pack:vsix'], /-File \.\/scripts\/pack-vsix\.ps1$/u);
+    assert.match(scripts['install-local'], /-File \.\/scripts\/install-local\.ps1$/u);
+    assert.match(scripts['restart-extension-host'], /-File \.\/scripts\/restart-extension-host\.ps1$/u);
+    assert.equal(scripts['deploy:local'], undefined);
+    assert.equal(scripts.prepare, undefined);
+    for (const lifecycle of [
+        'prebuild', 'postbuild', 'prepack', 'postpack', 'vscode:prepublish',
+        'preinstall', 'install', 'postinstall', 'prepublish', 'preprepare', 'postprepare'
+    ]) {
+        assert.doesNotMatch(scripts[lifecycle] || '',
+            /install-local|restart-extension-host|build-and-deploy|deploy:local|liveUpdate:local|--install-extension/u,
+            lifecycle);
+    }
+});
+
 test('VSIX packaging keeps runtime assets and excludes local build evidence', () => {
     const ignorePatterns = new Set(fs.readFileSync(
         path.join(projectRoot, '.vscodeignore'),
@@ -30,7 +48,9 @@ test('VSIX packaging keeps runtime assets and excludes local build evidence', ()
     assert.equal(ignorePatterns.has('build/mdl-locale-app'), true);
     assert.equal(ignorePatterns.has('build/language/reports'), true);
     assert.equal(ignorePatterns.has('build/language/keyword-maps'), false);
-    assert.equal(ignorePatterns.has('!docs/MyDefrag Help/**'), true);
+    assert.equal(ignorePatterns.has('**/*.sync-conflict-*'), true);
+    assert.equal(ignorePatterns.has('!docs/MyDefrag Help/**/!(*.sync-conflict-*)'), true);
+    assert.equal(ignorePatterns.has('!docs/MyDefrag Help/**'), false);
     assert.equal(ignorePatterns.has('node_modules'), false);
 
     for (const runtimePath of [
@@ -112,7 +132,11 @@ test('Preview occupies one context-menu line and exposes thirteen submenu varian
         'mydfrg.openPreview.completeness'
     ];
     const submenu = manifest.contributes.submenus.find(item => item.id === 'mydfrg.preview');
-    assert.deepEqual(submenu, { id: 'mydfrg.preview', label: 'Preview' });
+    assert.deepEqual(submenu, {
+        id: 'mydfrg.preview',
+        label: 'Preview',
+        icon: '$(open-preview)'
+    });
 
     for (const menuId of ['editor/title/context', 'explorer/context']) {
         const previewItems = manifest.contributes.menus[menuId].filter(
@@ -124,6 +148,19 @@ test('Preview occupies one context-menu line and exposes thirteen submenu varian
         assert.match(previewItems[0].when, /resourceExtname == \.MyD/);
     }
 
+    const editorTitlePreviewItems = manifest.contributes.menus['editor/title'].filter(
+        item => item.submenu === 'mydfrg.preview'
+    );
+    assert.equal(editorTitlePreviewItems.length, 1);
+    assert.equal(editorTitlePreviewItems[0].group, 'navigation@3');
+    assert.match(editorTitlePreviewItems[0].when, /resourceExtname == \.MyDc/);
+    assert.equal(
+        manifest.contributes.menus['editor/title'].some(
+            item => item.command === 'mydfrg.openPreview'
+        ),
+        false
+    );
+
     assert.deepEqual(
         manifest.contributes.menus['mydfrg.preview'].map(item => item.command),
         previewCommands
@@ -133,7 +170,7 @@ test('Preview occupies one context-menu line and exposes thirteen submenu varian
             contributedCommands().find(command => command.command === commandId).shortTitle
         ),
         [
-            'Raw (Executable)',
+            'Raw',
             'Annotations',
             'Annotations + File Headers',
             'Annotations + Line Numbers',

@@ -224,7 +224,7 @@
             {
                 "command": "mydfrg.openPreview.raw",
                 "title": "MyDefrag: Preview Raw (Executable)",
-                "shortTitle": "Raw (Executable)"
+                "shortTitle": "Raw"
             },
             {
                 "command": "mydfrg.openPreview.annotations",
@@ -412,7 +412,8 @@
         "submenus": [
             {
                 "id": "mydfrg.preview",
-                "label": "Preview"
+                "label": "Preview",
+                "icon": "$(open-preview)"
             }
         ],
         "menus": {
@@ -438,9 +439,9 @@
                     "group": "navigation@2"
                 },
                 {
-                    "command": "mydfrg.openPreview",
+                    "submenu": "mydfrg.preview",
                     "when": "resourceExtname == .MyDc || resourceExtname == .MyD || resourceExtname == .mydc || resourceExtname == .myd || resourceExtname == .MYDC || resourceExtname == .MYD",
-                    "group": "navigation"
+                    "group": "navigation@3"
                 }
             ],
             "editor/title/context": [
@@ -654,6 +655,8 @@
         "onCommand:mydfrg.configureFolders"
     ],
     "scripts": {
+        "build": "node ./scripts/build-extension.cjs",
+        "lint:markdown": "markdownlint-cli2 \"**/*.{md,mkd,mdwn,mdown,markdown,markdn,mdtxt,mdtext,workbook}\" \"#**/*.code-search\" \"#**/bower_components\" \"#**/node_modules\" \"#**/.git\" \"#**/vendor\" \"#**/*sync-conflict*\" \"#**/.stversions\" \"#**/.stfolder\" \"#**/~syncthing~*\"",
         "test": "powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ./scripts/Test-MyDefragSyntax.ps1 -Suite Fast",
         "test:all": "powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ./scripts/Test-MyDefragSyntax.ps1 -Suite All",
         "test:fast": "powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ./scripts/Test-MyDefragSyntax.ps1 -Suite Fast",
@@ -672,40 +675,32 @@
         "test:coverage": "powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ./scripts/Test-MyDefragSyntax.ps1 -Suite Coverage",
         "test:extension": "powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ./scripts/Test-MyDefragSyntax.ps1 -Suite Extension",
         "test:extension:unit": "npm run test:extension",
-        "test:apps": "powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ./scripts/Test-MyDefragSyntax.ps1 -Suite Apps",
         "test:scripts": "powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ./scripts/Test-MyDefragSyntax.ps1 -Suite Syntax",
-        "deploy:local": "powershell -ExecutionPolicy Bypass -File ./scripts/build-and-deploy.ps1",
+        "install-local": "powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ./scripts/install-local.ps1",
+        "restart-extension-host": "powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ./scripts/restart-extension-host.ps1",
         "liveUpdate:local": "powershell -ExecutionPolicy Bypass -File ./scripts/update-live-MyDefrag.ps1",
         "pack:vsix": "powershell -ExecutionPolicy Bypass -File ./scripts/pack-vsix.ps1",
         "publish:vsx": "powershell -ExecutionPolicy Bypass -File ./scripts/publish-vsx.ps1",
-        "clean": "rimraf dist out .vscodeignore",
-        "inventory:comments": "node ./build/scripts/Inventory-CodeComments.cjs --write",
-        "inventory:documentation": "node ./build/scripts/Inventory-Documentation.cjs --write",
-        "inventory:logger": "node ./build/scripts/Inventory-LoggerStrings.cjs --write",
-        "inventory:master": "node ./build/scripts/Inventory-Master.cjs --write",
-        "build": "powershell -ExecutionPolicy Bypass -File ./scripts/build-and-deploy.ps1 -SkipInstall",
-        "language:catalogs:apps": "node ./build/scripts/generate-electron-component-catalogs.js --write",
-        "language:candidate-drafts": "node ./build/scripts/generate-migration-candidate-drafts.js --write",
-        "language:keywords:migrate": "node ./build/scripts/generate-keyword-catalogs.js",
-        "language:validate": "node ./build/scripts/build-language.js validate",
-        "language:audit-normalized-inputs": "node ./build/scripts/build-language.js audit-normalized-inputs",
-        "language:build": "node ./build/scripts/build-language.js build",
-        "language:report": "node ./build/scripts/build-language.js report",
-        "language:translate-fallbacks": "node ./build/scripts/translate-language-fallbacks.js",
+        "clean": "rimraf dist out artifacts/build",
+        "inventory:comments": "node ../../MdmLocalize/scripts/Inventory-CodeComments.cjs --write",
+        "inventory:documentation": "node ../../MdmLocalize/scripts/Inventory-Documentation.cjs --write",
+        "inventory:logger": "node ../../MdmLocalize/scripts/Inventory-LoggerStrings.cjs --write",
+        "inventory:master": "node ../../MdmLocalize/scripts/Inventory-Master.cjs --write",
+        "language:candidate-drafts": "node ./scripts/run-candidate-drafts.cjs",
+        "language:keywords:migrate": "node ../../MdmLocalize/scripts/generate-keyword-catalogs.js",
+        "language:validate": "node ../../MdmLocalize/scripts/build-language.js validate",
+        "language:audit-normalized-inputs": "node ../../MdmLocalize/scripts/build-language.js audit-normalized-inputs",
+        "language:build": "node ../../MdmLocalize/scripts/build-language.js build",
+        "language:report": "node ../../MdmLocalize/scripts/build-language.js report",
+        "language:translate-fallbacks": "node ../../MdmLocalize/scripts/translate-language-fallbacks.js",
         "language:diagnostics:install": "powershell -ExecutionPolicy Bypass -File ./scripts/Install-UdpPortExhaustionMonitor.ps1",
         "language:diagnostics:uninstall": "powershell -ExecutionPolicy Bypass -File ./scripts/Install-UdpPortExhaustionMonitor.ps1 -Uninstall",
-        "locale:app": "electron ./build/mdl-locale-app/main/main.js --project-root .",
-        "locale:app:debug": "electron --remote-debugging-port=9223 ./build/mdl-locale-app/main/main.js --project-root .",
-        "locale:app:pack": "electron-builder --config build/mdl-locale-app/electron-builder.yml --win dir",
-        "locale:app:package": "electron-builder --config build/mdl-locale-app/electron-builder.yml --win nsis",
-        "test:locale-app": "powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ./scripts/Test-MyDefragSyntax.ps1 -Suite LocaleApp",
         "test:language-report": "powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ./scripts/Test-MyDefragSyntax.ps1 -Suite LanguageReport",
         "test:language": "powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ./scripts/Test-MyDefragSyntax.ps1 -Suite LanguageRuntime",
         "test:language:all": "powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ./scripts/Test-MyDefragSyntax.ps1 -Suite Language",
         "test:language:validate": "powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ./scripts/Test-MyDefragSyntax.ps1 -Suite LanguageValidation",
         "test:ci": "powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ./scripts/Test-MyDefragSyntax.ps1 -Suite Fast",
         "test:list": "powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ./scripts/Test-MyDefragSyntax.ps1 -List",
-        "prepare": "npm run build",
         "enableNetwork:local": "powershell -ExecutionPolicy Bypass -File ./scripts/enable-networkDrives.ps1",
         "listSymLinks:local": "powershell -ExecutionPolicy Bypass -File ./scripts/list-Win-SymLinks.ps1",
         "addVsCodiumToExplorer:local": "powershell -ExecutionPolicy Bypass -File ./scripts/add-VsCodium-ToExplorer.ps1"
@@ -719,8 +714,8 @@
     },
     "devDependencies": {
         "@vscode/vsce": "^3.9.2",
-        "electron": "^43.2.0",
-        "electron-builder": "^26.15.3",
+        "markdownlint-cli2": "0.23.1",
+        "ovsx": "1.5.0",
         "rimraf": "^3.0.2",
         "vsce": "^2.0.0"
     },

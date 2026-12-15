@@ -2978,7 +2978,7 @@
       },
       {
         "path": "src/extension.js",
-        "sourceLine": 46,
+        "sourceLine": 66,
         "text": "MyDefrag Syntax",
         "component": "extension",
         "category": "message",
@@ -3041,7 +3041,7 @@
       },
       {
         "path": "src/extension.js",
-        "sourceLine": 326,
+        "sourceLine": 346,
         "text": "searchWorkspace: Unable to read ${uri.toString()}: ${errResult.message}",
         "component": "extension",
         "category": "log",
@@ -3140,7 +3140,7 @@
       },
       {
         "path": "src/extension.js",
-        "sourceLine": 452,
+        "sourceLine": 472,
         "text": "extension.js:activate:settings:initialize Error returned from initialization: ${errResult.message}",
         "component": "extension",
         "category": "path",
@@ -3194,7 +3194,7 @@
       },
       {
         "path": "src/extension.js",
-        "sourceLine": 484,
+        "sourceLine": 506,
         "text": "extension.js:activate Unexpected error in Logging Channel and Status Bar initialization: ${errResult.message}",
         "component": "extension",
         "category": "path",
@@ -3203,7 +3203,7 @@
       },
       {
         "path": "src/extension.js",
-        "sourceLine": 489,
+        "sourceLine": 511,
         "text": "Channel, Status Bar done",
         "component": "extension",
         "category": "status",
@@ -3212,7 +3212,7 @@
       },
       {
         "path": "src/extension.js",
-        "sourceLine": 491,
+        "sourceLine": 513,
         "text": "extension.js:activate Unexpected error initializing extension: ${errResult.message}",
         "component": "extension",
         "category": "path",
@@ -3257,7 +3257,7 @@
       },
       {
         "path": "src/extension.js",
-        "sourceLine": 567,
+        "sourceLine": 589,
         "text": "Inline completion provider registered",
         "component": "extension",
         "category": "message",
@@ -3275,7 +3275,7 @@
       },
       {
         "path": "src/extension.js",
-        "sourceLine": 595,
+        "sourceLine": 617,
         "text": "provideDocumentLinks called for",
         "component": "extension",
         "category": "log",
@@ -3374,7 +3374,7 @@
       },
       {
         "path": "src/extension.js",
-        "sourceLine": 717,
+        "sourceLine": 739,
         "text": "Processing File: ${document.fileName}",
         "component": "extension",
         "category": "log",
@@ -3833,7 +3833,7 @@
       },
       {
         "path": "src/extension.js",
-        "sourceLine": 1070,
+        "sourceLine": 1103,
         "text": "Preview processor exited with status ${result.status}.",
         "component": "extension",
         "category": "status",
@@ -3842,7 +3842,7 @@
       },
       {
         "path": "src/extension.js",
-        "sourceLine": 1071,
+        "sourceLine": 1104,
         "text": "ERROR: Preview generation failed: ${failureDetail}",
         "component": "extension",
         "category": "message",
@@ -3851,7 +3851,7 @@
       },
       {
         "path": "src/extension.js",
-        "sourceLine": 1076,
+        "sourceLine": 1110,
         "text": "Preview processor diagnostics: ${stderr}",
         "component": "extension",
         "category": "message",
@@ -3860,7 +3860,7 @@
       },
       {
         "path": "src/extension.js",
-        "sourceLine": 1078,
+        "sourceLine": 1113,
         "text": "Finished preview summary!",
         "component": "extension",
         "category": "log",
@@ -3869,7 +3869,7 @@
       },
       {
         "path": "src/extension.js",
-        "sourceLine": 1080,
+        "sourceLine": 1116,
         "text": "ERROR: Preview generation produced no content.",
         "component": "extension",
         "category": "message",
@@ -3878,7 +3878,7 @@
       },
       {
         "path": "src/extension.js",
-        "sourceLine": 1088,
+        "sourceLine": 1125,
         "text": "extension.js:activate:generatePreview: Unexpected error Generating Preview of document: ${errResult.message}",
         "component": "extension",
         "category": "path",
@@ -3923,7 +3923,7 @@
       },
       {
         "path": "src/extension.js",
-        "sourceLine": 1138,
+        "sourceLine": 1338,
         "text": "Init done, Creating and Registering Client",
         "component": "extension",
         "category": "log",
@@ -4004,7 +4004,7 @@
       },
       {
         "path": "src/extension.js",
-        "sourceLine": 1213,
+        "sourceLine": 1414,
         "text": "MyDefrag Language Client",
         "component": "extension",
         "category": "message",
@@ -4058,7 +4058,7 @@
       },
       {
         "path": "src/extension.js",
-        "sourceLine": 1250,
+        "sourceLine": 1451,
         "text": "Subscribing to providers",
         "component": "extension",
         "category": "message",
@@ -4067,7 +4067,7 @@
       },
       {
         "path": "src/extension.js",
-        "sourceLine": 1265,
+        "sourceLine": 1469,
         "text": "Providers registered",
         "component": "extension",
         "category": "message",
@@ -4076,7 +4076,7 @@
       },
       {
         "path": "src/extension.js",
-        "sourceLine": 1268,
+        "sourceLine": 1473,
         "text": "Starting server ${channelName}",
         "component": "extension",
         "category": "message",
@@ -4112,7 +4112,7 @@
       },
       {
         "path": "src/server/server.js",
-        "sourceLine": 21,
+        "sourceLine": 24,
         "text": "SERVER: modules loaded",
         "component": "server",
         "category": "log",
@@ -4121,7 +4121,7 @@
       },
       {
         "path": "src/server/server.js",
-        "sourceLine": 40,
+        "sourceLine": 52,
         "text": "MyDefrag Issues",
         "component": "server",
         "category": "diagnostic",
@@ -4130,7 +4130,7 @@
       },
       {
         "path": "src/server/server.js",
-        "sourceLine": 47,
+        "sourceLine": 59,
         "text": "SERVER: connection created",
         "component": "server",
         "category": "log",
@@ -4166,7 +4166,7 @@
       },
       {
         "path": "src/server/server.js",
-        "sourceLine": 169,
+        "sourceLine": 186,
         "text": "server.js:connection.onInitialize: SERVER loading configuration",
         "component": "server",
         "category": "log",
@@ -4796,7 +4796,7 @@
       },
       {
         "path": "src/server/server.js",
-        "sourceLine": 1012,
+        "sourceLine": 1027,
         "text": "server.js:validateDocument: Unexpected parser failure",
         "component": "server",
         "category": "path",
@@ -4805,7 +4805,7 @@
       },
       {
         "path": "src/server/server.js",
-        "sourceLine": 1013,
+        "sourceLine": 1028,
         "text": "${err.name}: ${err.message}",
         "component": "server",
         "category": "diagnostic",
@@ -4823,7 +4823,7 @@
       },
       {
         "path": "src/server/server.js",
-        "sourceLine": 1024,
+        "sourceLine": 1039,
         "text": "logger.err failed:",
         "component": "server",
         "category": "log",
@@ -4832,7 +4832,7 @@
       },
       {
         "path": "src/server/server.js",
-        "sourceLine": 1030,
+        "sourceLine": 1045,
         "text": "Internal parser failure: ${err.name}: ${err.message}",
         "component": "server",
         "category": "diagnostic",
@@ -4841,7 +4841,7 @@
       },
       {
         "path": "src/server/server.js",
-        "sourceLine": 1033,
+        "sourceLine": 1048,
         "text": "warningAtStart failed:",
         "component": "server",
         "category": "log",
@@ -4850,7 +4850,7 @@
       },
       {
         "path": "src/server/server.js",
-        "sourceLine": 1038,
+        "sourceLine": 1053,
         "text": "validateDocument: Publish diagnostics",
         "component": "server",
         "category": "diagnostic",
@@ -4877,7 +4877,7 @@
       },
       {
         "path": "src/server/server.js",
-        "sourceLine": 1064,
+        "sourceLine": 1081,
         "text": "validateDocument: Parsing completed",
         "component": "server",
         "category": "diagnostic",
@@ -4895,7 +4895,7 @@
       },
       {
         "path": "src/server/server.js",
-        "sourceLine": 1099,
+        "sourceLine": 1116,
         "text": "scanAllFiles: Skipping excluded folder ${relFolderPath}",
         "component": "server",
         "category": "path",
@@ -4922,7 +4922,7 @@
       },
       {
         "path": "src/server/server.js",
-        "sourceLine": 1126,
+        "sourceLine": 1143,
         "text": "scanAllFiles: Skipping excluded folder ${relPath}",
         "component": "server",
         "category": "path",
@@ -4940,7 +4940,7 @@
       },
       {
         "path": "src/server/server.js",
-        "sourceLine": 1165,
+        "sourceLine": 1183,
         "text": "server.js:onCompletion: MyDefrag server connection on Completion",
         "component": "server",
         "category": "path",
@@ -4949,7 +4949,7 @@
       },
       {
         "path": "src/server/server.js",
-        "sourceLine": 1170,
+        "sourceLine": 1203,
         "text": "server.js:onHover: MyDefrag server connection on Hover",
         "component": "server",
         "category": "path",
@@ -4958,7 +4958,7 @@
       },
       {
         "path": "src/server/server.js",
-        "sourceLine": 1182,
+        "sourceLine": 1215,
         "text": "server.js:onInitialized: MyDefrag server Language Client entered initialized",
         "component": "server",
         "category": "path",
@@ -4967,7 +4967,7 @@
       },
       {
         "path": "src/server/server.js",
-        "sourceLine": 1184,
+        "sourceLine": 1217,
         "text": "server.js:onInitialized: Workspace scan deferred to file/configuration refresh",
         "component": "server",
         "category": "path",
@@ -4976,7 +4976,7 @@
       },
       {
         "path": "src/server/server.js",
-        "sourceLine": 1186,
+        "sourceLine": 1219,
         "text": "server.js:onInitialized: MyDefrag server Language Client initialized. Log test.",
         "component": "server",
         "category": "path",
@@ -4985,7 +4985,7 @@
       },
       {
         "path": "src/server/server.js",
-        "sourceLine": 1192,
+        "sourceLine": 1225,
         "text": "server.js:onDidChangeWatchedFiles: MyDefrag server document watched On Did Change",
         "component": "server",
         "category": "log",

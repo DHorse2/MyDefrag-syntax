@@ -1,0 +1,53 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "npm",
+			"script": "build",
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"problemMatcher": [],
+			"label": "npm: build",
+			"detail": "Check extension JavaScript syntax and write the build report"
+		},
+		{
+			"type": "npm",
+			"script": "language:report",
+			"problemMatcher": [],
+			"label": "npm: language:report",
+			"detail": "Generate language reports using the MdmLocalize toolchain"
+		},
+		{
+			"type": "npm",
+			"script": "language:candidate-drafts",
+			"problemMatcher": [],
+			"label": "npm: language:candidate-drafts",
+			"detail": "Generate MyDefrag candidate drafts using the MdmLocalize source-root binding"
+		},
+		{
+			"type": "npm",
+			"script": "lint:markdown",
+			"problemMatcher": {
+				"owner": "markdownlint",
+				"source": "markdownlint",
+				"fileLocation": [
+					"relative",
+					"${workspaceFolder}"
+				],
+				"pattern": {
+					"regexp": "^([^:]+):(\\d+)(?::(\\d+))?\\s+(\\S+)\\s+(\\S+)\\s+(.+)$",
+					"file": 1,
+					"line": 2,
+					"column": 3,
+					"severity": 4,
+					"code": 5,
+					"message": 6
+				}
+			},
+			"label": "Markdown: Lint workspace (fail on findings)",
+			"detail": "Run markdownlint-cli2 and fail the task when findings are reported"
+		}
+	]
+}

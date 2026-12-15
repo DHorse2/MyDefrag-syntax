@@ -52,6 +52,7 @@ test('live server owns standard completion and source-language code actions', as
         },
         initializationOptions: {
             locale: 'en',
+            config: { isLogOn: false },
             excludes: {
                 mydfrgExcludes: [],
                 fileExcludes: {},

@@ -24,7 +24,7 @@
 
 ## Purpose
 
-`build/scripts/build-language.js` is the authoritative build-time
+`D:\MdmLocalize\scripts\build-language.js` is the authoritative build-time
 loader, validator, and generator for the repository-owned language definitions
 under `language/`.
 It does not change parser or extension runtime behavior. It reads authored JSON,
@@ -107,7 +107,7 @@ validation reports an error.
 ## Fallback Translation Runner
 
 `npm run language:translate-fallbacks` runs the reusable
-`build/scripts/translate-language-fallbacks.js` workflow. It queries DeepL's
+`D:\MdmLocalize\scripts\translate-language-fallbacks.js` workflow. It queries DeepL's
 current target-language inventory and character usage before translating,
 skips unsupported locales, and submits one catalog entry per API request.
 
@@ -133,30 +133,11 @@ run after repeated non-retryable HTTP request errors.
 
 ## Electron App Catalog Extraction
 
-`npm run language:catalogs:apps` runs
-`build/scripts/generate-electron-component-catalogs.js`. It scans production
-JavaScript and HTML under this project-owned root:
-
-- `build/mdl-locale-app` -> `locales`
-
-The `translator` application moved to the independent `D:\MdmLocalize`
-project. Existing translator catalog and locale entries remain preserved here
-so the active translation work is not discarded by this extractor.
-
-Tests, styles, and packaging metadata are excluded. The command updates only
-the authored entries in `language/canonical/component-catalog.json`, the two
-component descriptions, and their production source-file assignments in
-`language/canonical/components.json`.
-
-If a previously extracted app string is no longer present in source, its
-catalog entry is retained when a durable authored locale component still uses
-that key. This keeps additive locale sources valid until that translated key is
-retired through an explicit catalog-and-locale migration. Source-removed keys
-with no authored locale use are dropped from the canonical catalog.
-
-This command does not generate any locale catalog. Locale outputs remain the
-responsibility of `language:build`, `language:report`, or `build-component`.
-Run the extractor without `--write` for a count-only dry run.
+The Electron application now runs from `D:\MdmLocalize`. Its Migration
+Inventory can scan explicitly mapped `mdm-localize:src` sources for the
+`translator` component. The old `language:catalogs:apps` command scanned the
+retired in-repository Locale Maintenance app and has been retired with it.
+Existing catalog and locale entries remain available as translation records.
 
 ## Processing Model
 
@@ -376,8 +357,8 @@ from an active directory also produces a warning.
 ## API-Assisted Missing Values
 
 The builder and MyDefrag Locale Maintenance share the provider interfaces in
-`build/language/translation/deepl-translation-service.js` and
-`build/language/translation/google-translation-service.js`. Configure DeepL
+`D:\MdmLocalize\scripts\lib\deepl-translation-service.js` and
+`D:\MdmLocalize\scripts\lib\google-translation-service.js`. Configure DeepL
 with the environment-only `DeeplApi` (or `DEEPL_API_KEY`). Configure Google
 Cloud Translation Basic v2 with `GoogleTranslateApi` (or
 `GOOGLE_TRANSLATE_API_KEY`). Optional provider endpoint and timeout variables

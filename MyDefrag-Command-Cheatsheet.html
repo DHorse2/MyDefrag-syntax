@@ -415,16 +415,17 @@
     ['test:language:validate', 'powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ./scripts/Test-MyDefragSyntax.ps1 -Suite LanguageValidation'],
     ['test:ci', 'powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ./scripts/Test-MyDefragSyntax.ps1 -Suite Fast'],
     ['test:list', 'powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ./scripts/Test-MyDefragSyntax.ps1 -List'],
-    ['deploy:local', 'powershell -ExecutionPolicy Bypass -File ./scripts/build-and-deploy.ps1'],
+    ['install-local', 'npm run install-local -- -ProfileName mydefrag-smoke'],
+    ['restart-extension-host', 'npm run restart-extension-host -- -ProfileName mydefrag-smoke'],
     ['liveUpdate:local', 'powershell -ExecutionPolicy Bypass -File ./scripts/update-live-MyDefrag.ps1'],
     ['pack:vsix', 'powershell -ExecutionPolicy Bypass -File ./scripts/pack-vsix.ps1'],
     ['publish:vsx', 'powershell -ExecutionPolicy Bypass -File ./scripts/publish-vsx.ps1'],
-    ['clean', 'rimraf dist out .vscodeignore'],
+    ['clean', 'rimraf dist out artifacts/build'],
     ['inventory:comments', 'node ./build/scripts/Inventory-CodeComments.cjs --write'],
     ['inventory:documentation', 'node ./build/scripts/Inventory-Documentation.cjs --write'],
     ['inventory:logger', 'node ./build/scripts/Inventory-LoggerStrings.cjs --write'],
     ['inventory:master', 'node ./build/scripts/Inventory-Master.cjs --write'],
-    ['build', 'powershell -ExecutionPolicy Bypass -File ./scripts/build-and-deploy.ps1 -SkipInstall'],
+    ['build', 'node ./scripts/build-extension.cjs'],
     ['language:catalogs:apps', 'node ./build/scripts/generate-electron-component-catalogs.js --write'],
     ['language:candidate-drafts', 'node ./build/scripts/generate-migration-candidate-drafts.js --write'],
     ['language:validate', 'node ./build/scripts/build-language.js validate'],
@@ -442,7 +443,6 @@
     ['locale:app:debug', 'electron --remote-debugging-port=9223 ./build/mdl-locale-app/main/main.js --project-root .'],
     ['locale:app:pack', 'electron-builder --config build/mdl-locale-app/electron-builder.yml --win dir'],
     ['locale:app:package', 'electron-builder --config build/mdl-locale-app/electron-builder.yml --win nsis'],
-    ['prepare', 'npm run build'],
     ['enableNetwork:local', 'powershell -ExecutionPolicy Bypass -File ./scripts/enable-networkDrives.ps1'],
     ['listSymLinks:local', 'powershell -ExecutionPolicy Bypass -File ./scripts/list-Win-SymLinks.ps1'],
     ['addVsCodiumToExplorer:local', 'powershell -ExecutionPolicy Bypass -File ./scripts/add-VsCodium-ToExplorer.ps1']
@@ -474,7 +474,7 @@
     if (name.startsWith('language:')) return 'Language';
     if (name.startsWith('locale:')) return 'Locale';
     if (name.startsWith('inventory:')) return 'Inventory';
-    if (['build', 'clean', 'prepare', 'deploy:local', 'liveUpdate:local', 'pack:vsix', 'publish:vsx'].includes(name)) return 'Build / release';
+    if (['build', 'clean', 'install-local', 'restart-extension-host', 'liveUpdate:local', 'pack:vsix', 'publish:vsx'].includes(name)) return 'Build / release';
     return 'Utilities';
   }
 
